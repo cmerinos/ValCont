@@ -100,10 +100,15 @@ With fewer than 6 judges, all bootstrap intervals are unreliable and
 should be interpreted as rough guides, not as formal inference.
 }
 \examples{
-\dontrun{
+set.seed(123)
+
+randata_high <- as.data.frame(
+  matrix(sample(5:7, 100, replace = TRUE),
+         nrow = 10, ncol = 10)
+)
+
 Haiken(randata_high, ncat = 7, conf.level = .90,
-       overall = TRUE, B = 1000, ci.type = "auto")
-}
+       overall = TRUE, B = 100, ci.type = "auto")
 
 }
 \references{

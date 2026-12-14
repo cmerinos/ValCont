@@ -31,16 +31,25 @@ This function allows plotting substantive validity coefficients obtained from \c
  it will be highlighted. You can also provide a vector of labels to improve interpretability of the category axis.
 }
 \examples{
-\dontrun{
-results <- SVALmult(data = data.gais, columns = c("gais2", "gais3"))
-SVALplot(results, item = "gais3", type = "svc", target = 4)
-SVALplot(results, item = "gais3", type = "psa", labels = c("Anger", "Fear", "Joy", "Sadness"))}
+data(gais)
+
+# Calculate substantive validity coefficients
+results <- SVALmult(
+  data = gais,
+  columns = c("gais2", "gais3"),
+  conf.level = .90
+)
+
+# Plot substantive validity coefficient
+SVALplot(results, item = "gais3",
+         type = "svc", target = 4)
+
+# Plot proportion of substantive agreement
+SVALplot(results, item = "gais3",
+         type = "psa")
 
 }
 \seealso{
 \code{\link[ValCont:SVALmult]{ValCont::SVALmult}} to compute substantive validity coefficients across multiple items. \cr
 \code{\link[ValCont:SVALsingle]{ValCont::SVALsingle}} for single-item analysis.
-}
-\author{
-Cesar Merino-Soto (\email{sikayax@yahoo.com.ar})
 }

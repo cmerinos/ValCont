@@ -4,15 +4,15 @@
 \name{ValCont-package}
 \alias{ValCont}
 \alias{ValCont-package}
-\title{ValCont: Content Validation Using Vaiken and Other Functions}
+\title{ValCont: Comprehensive Methods for Content Validity Analysis}
 \description{
-Provides tools for content validity studies, including functions to calculate content validity coefficients from ratings by expert or experiential judges. It implements CVC(), CVI(), CVIR(), CVR(), and Vaiken() together with asymmetric confidence intervals for bounded coefficients and methods for comparing independent coefficients. The methods are based on Aiken (1980, 1985) \doi{10.1177/001316448004000419}, Wilson (1927) \doi{10.2307/2276774}, and Merino-Soto (2018) \doi{10.6018/analesps.34.3.283481}.
+An integrated ecosystem of statistical methods for content validity analysis based on ratings from expert and experiential judges. Includes the estimation of content validity coefficients, substantive validity indices, and inter-rater agreement measures. Provides asymmetric confidence intervals, statistical methods for comparing independent coefficients, and procedures for evaluating critical values and planning content validity studies. Additional tools support the analysis of published summary statistics and the visualization of content validity results, including multidimensional scaling of item-construct correspondence. The methods build on Aiken (1980, 1985) \doi{10.1177/001316448004000419}, Wilson (1927) \doi{10.2307/2276774}, and Merino-Soto (2018) \doi{10.6018/analesps.34.3.283481}.
 }
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/Diegolivia/ValCont}
-  \item Report bugs at \url{https://github.com/Diegolivia/ValCont/issues}
+  \item \url{https://github.com/cmerinos/ValCont}
+  \item Report bugs at \url{https://github.com/cmerinos/ValCont/issues}
 }
 
 }

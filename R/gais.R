@@ -8,24 +8,23 @@
 #' 3: Career aspiration
 #' 4: Self-expression
 #'
-#' @format
-#' Un data frame con 30 filas y 4 columnas:
-#'
+#' @format A data frame with 30 rows and 4 columns:
 #' \describe{
 #'   \item{gais1}{Item 1}
 #'   \item{gais2}{Item 2}
-#'   \item{gais2}{Item 3}
-#'   \item{gais2}{Item 4}
+#'   \item{gais3}{Item 3}
+#'   \item{gais4}{Item 4}
 #' }
 #'
 #' @source
 #' Analysis in progress to validate the content of the Global Academic Interest Scale (Lee & Durksen, 2020)
 #'
-#' @references Citas o referencias adicionales si aplica.
+#' @references
 #' Lee, J., & Durksen, T. L. (2020). Global Academic Interest Scale for Undergraduate and Graduate Students. Journal of Psychoeducational Assessment, 39(2), 182-196. https://doi.org/10.1177/0734282920946144
 #'
 #' @examples
 #' data(gais)
 #' head(gais)
-
+#'
+"gais"
 

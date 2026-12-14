@@ -102,12 +102,11 @@
 #'   intraclass correlation coefficients. *Psychological Methods*, 1(1), 30-46.
 #'
 #' @examples
-#' \dontrun{
 #' set.seed(1)
 #' mat <- matrix(sample(1:5, 40, replace = TRUE), nrow = 8, ncol = 5)
 #' RobinsonA(mat, LOO = "both", ci = TRUE, B = 200)
-#' }
 #'
+#' @export
 RobinsonA <- function(data, ci = FALSE, ci.type = "perc",
                                LOO = "none", B = 500) {
 
