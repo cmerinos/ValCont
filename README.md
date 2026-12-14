@@ -1,57 +1,85 @@
 # ValCont
 
-R package for content validity analysis.
+**Comprehensive Methods for Content Validity Analysis**
+
+ValCont is an R package providing an integrated ecosystem of
+statistical methods for content validity analysis based on ratings
+from expert and experiential judges.
+
+The package integrates traditional content validity coefficients,
+substantive validity indices, inter-rater agreement measures,
+and statistical inference procedures.
+
+Its methodological framework emphasizes the estimation and
+precision of content validity coefficients, comparisons between
+independent groups, the examination of item-construct
+correspondence, and visualization.
+
 
 ## Package Information
 
-- **Title:** Content Validation Using Vaiken and Other Functions
-- **Releases:** <https://github.com/Diegolivia/ValCont/releases>
-- **Date:** 2025-07-28
+- **Title:** Comprehensive Methods for Content Validity Analysis
+- **Version:** 0.1.2
 - **License:** GPL (>= 3)
-- **URL:** <https://github.com/Diegolivia/ValCont>
-- **Bug reports:** <https://github.com/Diegolivia/ValCont/issues>
+- **Repository:** https://github.com/cmerinos/ValCont
+- **Releases:** https://github.com/cmerinos/ValCont/releases
+- **Bug reports:** https://github.com/cmerinos/ValCont/issues
+
 
 ## Authors
 
-- **Cesar Merino-Soto** (aut, ctb, rev) - [email](mailto:sikayax@yahoo.com.ar) - [ORCID](https://orcid.org/0000-0001-8049-7069)
+- **Cesar Merino-Soto** (aut, cre, ctb, rev) - [email](mailto:sikayax@yahoo.com.ar) - [ORCID](https://orcid.org/0000-0001-8049-7069)
 - **Jose Livia-Segovia** (aut, ctb) - [email](mailto:joselivia@gmail.com) - [ORCID](https://orcid.org/0000-0003-2226-3349)
-- **Diego Livia-Ortiz** (aut, cre, ctb, rev) - [email](mailto:diegolivia@hotmail.com) - [ORCID](https://orcid.org/0000-0002-2107-3140)
+- **Diego Livia-Ortiz** (aut, ctb, rev) - [email](mailto:diegolivia@hotmail.com) - [ORCID](https://orcid.org/0000-0002-2107-3140)
 
 ## Description
 
-`ValCont` is an R package for computing coefficients used in content validity
-studies based on ratings from expert or experiential judges. The package
-implements:
+`ValCont` implements a comprehensive collection of statistical
+methods for content validity analysis, organized into seven
+complementary areas:
 
-- CVC (Hernandez-Nieto, 2002)
-- CVI (Martuza, 1977; Lynn, 1986)
-- CVIR (Polit et al., 2007)
-- CVR (Lawshe, 1975)
-- Psv (proportion of substantive agreement) and Csv (coefficient of substantive validity; Anderson & Gerbing, 1991)
-- V (Aiken, 1980, 1985)
-- MER (mean of expert ratings; Penfield & Miller, 2004)
+1. **Content validity coefficients:** `Vaiken()`, `CVI()`,
+   `CVIR()`, `CVC()`, and `CVR()`.
 
-Because these coefficients are proportions bounded between 0 and 1, `ValCont`
-also implements asymmetric confidence intervals suitable for small samples and
-non-normal data (Penfield & Giacobbi, 2004; Wilson, 1927).
+2. **Statistical inference:** `MER()`, `CID()`, `CIDsingle()`,
+   and `CIR()`, including asymmetric confidence intervals,
+   differences, and ratios of coefficients from independent groups.
 
-Additional functions support:
+3. **Substantive validity:** `SVALsingle()`, `SVALmult()`,
+   and `ColquittHT()`.
 
-- Differences between two independent content validity coefficients, including confidence intervals and standardized differences (Merino-Soto, 2018, 2023).
-- Ratios of two independent content validity coefficients and their confidence intervals using the MOVER-R approach (Zou, Donner, & Qiu, 2025).
-- Homogeneity of ratings using the H coefficient (Aiken, 1980, 1985).
-- Basic plots for visualizing results.
+4. **Inter-rater agreement:** `Haiken()`, `LuAgree()`,
+   and `RobinsonA()`.
+
+5. **Planning and critical values:** `minimumCV()` and
+   the `CVRcut()` family of functions.
+
+6. **Visualization:** `MDScontent()`, `CVplot()`,
+   and `SVALplot()`.
+
+7. **Secondary analysis:** `Vaikenpub()`, `CVIpub()`,
+   and `MERpub()`, which support the analysis of
+   published summary statistics.
+
+A central feature of `ValCont` is its emphasis on statistical
+inference for content validity coefficients. The package
+implements asymmetric confidence intervals suitable for
+bounded estimates and small samples, drawing on Wilson (1927)
+and Penfield and Giacobbi (2004).
+
+Comparisons between independent coefficients include
+confidence intervals for differences using the MOVER
+approach (Merino-Soto, 2018, 2023), standardized
+differences, and confidence intervals for ratios
+using MOVER-R (Zou, Donner, & Qiu, 2025).
 
 ## Installation
 
-You can install the development version of `ValCont` from GitHub with:
+The development version of ValCont can be installed from GitHub:
 
 ```r
-if (!"devtools" %in% rownames(installed.packages())) {
-  install.packages("devtools")
-}
-
-devtools::install_github("Diegolivia/ValCont")
+install.packages("remotes")
+remotes::install_github("cmerinos/ValCont")
 ```
 
 See [NEWS.md](NEWS.md) for a summary of changes in each package version.
