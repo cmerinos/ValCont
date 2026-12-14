@@ -110,11 +110,9 @@ uncertainty band, not as a formal hypothesis test, for three reasons:
 }
 
 \examples{
-\dontrun{
 set.seed(1)
 mat <- matrix(sample(1:5, 40, replace = TRUE), nrow = 8, ncol = 5)
 RobinsonA(mat, LOO = "both", ci = TRUE, B = 200)
-}
 
 }
 \references{

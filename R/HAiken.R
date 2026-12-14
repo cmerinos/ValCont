@@ -93,10 +93,15 @@
 #'   bootstrap}. Chapman & Hall.
 #'
 #' @examples
-#' \dontrun{
+#' set.seed(123)
+#'
+#' randata_high <- as.data.frame(
+#'   matrix(sample(5:7, 100, replace = TRUE),
+#'          nrow = 10, ncol = 10)
+#' )
+#'
 #' Haiken(randata_high, ncat = 7, conf.level = .90,
-#'        overall = TRUE, B = 1000, ci.type = "auto")
-#' }
+#'        overall = TRUE, B = 100, ci.type = "auto")
 #'
 #' @export
 #' @importFrom stats median quantile sd qnorm pnorm na.omit
@@ -104,7 +109,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
                    overall = TRUE, B = 1000,
                    ci.type = c("auto", "bca", "norm", "perc", "basic")) {
 
-  # --- Validación ---------------------------------------------------------
+  # --- Validation ---------------------------------------------------------
   if (!is.data.frame(data)) data <- as.data.frame(data)
   if (!na.rm && anyNA(data))
     stop("Missing values found. Set na.rm=TRUE or handle them first.")
@@ -114,13 +119,13 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
   m <- ncol(data)
   if (n_items < 1 || m < 2) stop("Need at least 1 item and 2 judges.")
 
-  # --- Auto-selección de método -------------------------------------------
+  # --- Automatic method selection -------------------------------------------
   if (ci.type == "auto") {
     ci.type <- if (m >= 8) "bca" else "norm"
     message("ci.type auto-selected: '", ci.type, "' (m = ", m, ")")
   }
 
-  # --- Warnings de confiabilidad ------------------------------------------
+  # --- Reliability Warnings ------------------------------------------
   if (m < 6) {
     warning("Bootstrap CIs unreliable with < 6 judges; interpret as ",
             "rough guides, not formal inference.")
@@ -130,10 +135,10 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
             "may be wide or asymmetric. Consider ci.type = 'norm'.")
   }
 
-  # --- j = 0 si k par, j = 1 si k impar (Aiken 1985, p. 140) --------------
+  # --- j = 0 if k even, j = 1 if k odd (Aiken 1985, p. 140) --------------
   .delta <- function(k) ifelse(k %% 2 == 0, 0, 1)
 
-  # --- H para un panel ----------------------------------------------------
+  # --- H for a panel ----------------------------------------------------
   calc_H <- function(mat) {
     ni <- nrow(mat); mi <- ncol(mat)
     delta_i <- .delta(mi)
@@ -169,7 +174,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
     list(H_individual = H_ind, H_total = H_total, valid = all_valid)
   }
 
-  # --- Estimaciones puntuales --------------------------------------------
+  # --- Point Estimates --------------------------------------------
   est <- calc_H(data)
   H_ind <- est$H_individual
   H_total <- est$H_total
@@ -186,7 +191,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
     boot_H_total[b] <- est_b$H_total
   }
 
-  # --- Jackknife (solo para BCa) -----------------------------------------
+  # --- Jackknife (only for BCa) -----------------------------------------
   jack_ind <- NULL; jack_total <- NULL
   if (ci.type == "bca" && m >= 3) {
     jack_ind   <- matrix(NA, m, n_items)
@@ -198,7 +203,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
     }
   }
 
-  # --- Constructor de IC --------------------------------------------------
+  # --- CI Builder --------------------------------------------------
   get_ci <- function(boot_vals, theta_hat, jack_vals, conf.level, ci.type) {
     boot_vals <- boot_vals[is.finite(boot_vals)]
     if (length(boot_vals) < 20) return(c(lwr = NA, upr = NA))
@@ -248,7 +253,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
     c(lwr = lwr, upr = upr)
   }
 
-  # --- IC por ítem --------------------------------------------------------
+  # --- CI per item --------------------------------------------------------
   lwr_ind <- numeric(n_items); upr_ind <- numeric(n_items)
   for (i in 1:n_items) {
     jv <- if (!is.null(jack_ind)) jack_ind[, i] else NULL
@@ -256,7 +261,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
     lwr_ind[i] <- ci["lwr"]; upr_ind[i] <- ci["upr"]
   }
 
-  # --- IC del total -------------------------------------------------------
+  # --- CI for total -------------------------------------------------------
   if (overall) {
     jv <- if (!is.null(jack_total)) jack_total else NULL
     ci_total <- get_ci(boot_H_total, H_total, jv, conf.level, ci.type)
@@ -265,7 +270,7 @@ Haiken <- function(data, ncat, conf.level = .95, na.rm = FALSE,
     lwr_total <- NA; upr_total <- NA
   }
 
-  # --- Salida ------------------------------------------------------------
+  # --- Output ------------------------------------------------------------
   resultados <- data.frame(
     Item     = 1:n_items,
     H        = round(H_ind, 3),

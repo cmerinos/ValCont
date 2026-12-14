@@ -1,5 +1,32 @@
 # ValCont News
 
+## ValCont 0.1.2
+
+### Changed
+
+- Revised the package Title and Description to better reflect
+  the comprehensive methodological scope of ValCont.
+- Updated the package maintainer and GitHub repository information.
+- Updated README.md to improve the presentation of statistical
+  methods, inference procedures, and package installation.
+
+### Fixed
+
+- Exported `RobinsonA()` to make the documented function
+  publicly accessible.
+- Removed unnecessary `\dontrun{}` statements from examples
+  in `RobinsonA()`, `Haiken()`, and `SVALplot()`.
+- Improved example reproducibility by using self-contained
+  examples and datasets included in the package.
+- Corrected the documentation of the `gais` dataset and
+  removed its obsolete documentation stub.
+- Regenerated the affected Rd documentation files.
+
+### Validation
+
+- Successfully passed R CMD check with 0 errors,
+  0 warnings, and 0 notes.
+  
 ## ValCont 0.1.1
 
 ### Added

@@ -23,13 +23,22 @@
 #'\code{\link[ValCont:SVALsingle]{ValCont::SVALsingle}} for single-item analysis.
 #'
 #' @examples
-#' \dontrun{
-#' results <- SVALmult(data = data.gais, columns = c("gais2", "gais3"))
-#' SVALplot(results, item = "gais3", type = "svc", target = 4)
-#' SVALplot(results, item = "gais3", type = "psa", labels = c("Anger", "Fear", "Joy", "Sadness"))}
+#' data(gais)
 #'
-#' @author
-#' Cesar Merino-Soto (\email{sikayax@yahoo.com.ar})
+#' # Calculate substantive validity coefficients
+#' results <- SVALmult(
+#'   data = gais,
+#'   columns = c("gais2", "gais3"),
+#'   conf.level = .90
+#' )
+#'
+#' # Plot substantive validity coefficient
+#' SVALplot(results, item = "gais3",
+#'          type = "svc", target = 4)
+#'
+#' # Plot proportion of substantive agreement
+#' SVALplot(results, item = "gais3",
+#'          type = "psa")
 #'
 #' @export
 SVALplot <- function(results, item, type = "svc", target = NULL, labels = NULL) {
