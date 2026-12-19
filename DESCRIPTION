@@ -6,7 +6,7 @@ Authors@R: c(
     person(
       "Cesar", "Merino-Soto",
       email = "sikayax@yahoo.com.ar",
-      role = c("aut","ctb", "rev"),
+      role = c("aut", "cre", "ctb", "rev"),
       comment = c(ORCID = "0000-0001-8049-7069")
     ),
     person(
@@ -18,11 +18,11 @@ Authors@R: c(
     person(
       "Diego", "Livia Ortiz",
       email = "diegolivia@hotmail.com",
-      role = c("aut", "cre", "ctb", "rev"),
+      role = c("aut", "ctb", "rev"),
       comment = c(ORCID = "0000-0002-2107-3140")
     )
   )
-Author: Cesar Merino-Soto [aut, ctb, rev] (ORCID: <https://orcid.org/0000-0001-8049-7069>), Jose Livia Segovia [aut, ctb] (ORCID: <https://orcid.org/0000-0003-2226-3349>), Diego Livia Ortiz [aut, cre, ctb, rev] (ORCID: <https://orcid.org/0000-0002-2107-3140>)
+Author: Cesar Merino-Soto [aut, cre, ctb, rev] (ORCID: <https://orcid.org/0000-0001-8049-7069>), Jose Livia Segovia [aut, ctb] (ORCID: <https://orcid.org/0000-0003-2226-3349>), Diego Livia Ortiz [aut, ctb, rev] (ORCID: <https://orcid.org/0000-0002-2107-3140>)
 Maintainer: Cesar Merino-Soto <sikayax@yahoo.com.ar>
 Description: An integrated ecosystem of statistical methods
     for content validity analysis based on ratings from expert and
