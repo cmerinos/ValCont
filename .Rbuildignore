@@ -14,3 +14,4 @@ README.html
 ^project-docs$
 ^.*\.Rcheck$
 ^ValCont\.code-workspace$
+^cran-comments\.md$
